@@ -1,0 +1,108 @@
+# ============================================
+# GITIGNORE PRINCIPAL - oposia-app13-04
+# ============================================
+
+# ===== CREDENCIALES Y SECRETOS =====
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ===== NODE.JS / NEXT.JS =====
+node_modules/
+.next/
+.next/*
+out/
+build/
+dist/
+*.tsbuildinfo
+.turbo/
+.vercel/
+.cache/
+
+# Logs de Node
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ===== PYTHON =====
+venv/
+env/
+ENV/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.Python
+pip-log.txt
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# ===== BASES DE DATOS =====
+qdrant_storage/
+*.db
+*.sqlite
+*.sqlite3
+db.sqlite3
+db.sqlite3-journal
+*.sql
+
+# ===== LOGS =====
+logs/
+*.log
+log/
+
+# ===== IDEs y EDITORES =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.windsurf/
+.cursor/
+.trae/
+
+# ===== ARCHIVOS TEMPORALES =====
+temp/
+tmp/
+*.tmp
+*.bak
+*.backup
+*.cache
+
+# ===== HERRAMIENTAS DE LIMPIEZA =====
+bfg.jar
+*.jar
+
+# ===== ESPECÍFICOS DEL PROYECTO =====
+# Archivos temporales de documentación
+temp_*.md
+*_temp.md
+
+# Archivos de configuración local
+*.local.*
+local_settings.py
+
+# ===== MANTENER ARCHIVOS IMPORTANTES =====
+# Estos SÍ deben estar en Git:
+!.env.example
+!.windsurfrules
+!.gitignore
+!README.md

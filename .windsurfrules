@@ -1,0 +1,6 @@
+{
+  "agentPaths": ["./bmad/bmm/agents"],
+  "taskPaths": ["./bmad/bmm/tasks"],
+  "workflowPaths": ["./bmad/bmm/workflows"],
+  "configPath": "./bmad/bmm/config.yaml"
+}

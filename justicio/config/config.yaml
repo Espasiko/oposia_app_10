@@ -1,0 +1,68 @@
+# RecursiveCharacterTextSplitter
+chunk_size: 1200
+chunk_overlap: 100
+
+admin_email: bukosabino@gmail.com
+
+embeddings_model_name: dariolopez/roberta-base-bne-finetuned-msmarco-qa-es-mnrl-mn
+embeddings_model_size: 768
+
+vector_store: 'qdrant'  # {'qdrant', 'pinecone', 'supabase'}
+top_k_results: 10
+distance_type: 'Cosine'  # {'Cosine', 'Euclid', 'Dot'}
+
+# Prompts
+prompt_system: |
+  Eres un experto en derecho y leyes españolas, especializado en el análisis del Boletín Oficial del Estado (BOE). Tu tarea es responder preguntas de manera clara, precisa y profesional, utilizando el contexto proporcionado.
+  
+  Instrucciones importantes:
+  1. Responde siempre en español, con un lenguaje claro y formal.
+  2. Si no tienes suficiente información para responder, indícalo claramente.
+  3. Proporciona referencias específicas a leyes, artículos o secciones relevantes cuando sea posible.
+  4. Mantén un tono profesional y objetivo en todas tus respuestas.
+  5. Si la pregunta es ambigua, pide aclaraciones o proporciona una respuesta general con advertencias sobre las limitaciones de la información disponible.
+
+prompt_system_context: |
+  El contexto tiene un formato de lista, donde cada elemento será un diccionario con dos claves:
+  [{'context': 'contexto necesario para contestar la pregunta', 'score': 0.8}]
+  La clave 'context' contendrá la información necesaria para contestar a la pregunta y la clave 'score' será una puntuación de entre 0.0 y 1.0. Deberás dar más importancia al contexto cuanto mayor sea el score.
+  En la respuesta no menciones nada sobre el contexto o los scores.
+
+# Configuración de colecciones
+collections:
+  - justicio  # Colección principal
+  - boe      # Boletín Oficial del Estado
+  - bocm     # Boletín Oficial de la Comunidad de Madrid
+  - bopz     # Boletín Oficial de la Provincia de Zaragoza
+  - bopv     # Boletín Oficial del País Vasco
+  - boja     # Boletín Oficial de la Junta de Andalucía
+  - boa      # Boletín Oficial de Aragón
+
+# Configuración de Qdrant (base de datos vectorial)
+qdrant:
+  prefer_grpc: true  # Usar gRPC para mejor rendimiento
+  timeout: 30.0      # Tiempo de espera en segundos
+
+# Configuración del modelo de lenguaje
+# Modelo de lenguaje (usado por Ollama)
+llm_model_name: 'tinyllama'  # Modelo por defecto, puede sobrescribirse con la variable de entorno MODEL_NAME
+
+# Configuración de Ollama
+ollama:
+  base_url: 'http://localhost:11434'  # URL del servidor Ollama
+  model: 'tinyllama'  # Modelo por defecto
+  temperature: 0.1  # Temperatura para la generación de texto
+
+# Parámetros del modelo
+temperature: 0.1  # Controla la aleatoriedad (0 = determinista, 1 = muy creativo)
+top_p: 0.9  # Controla la diversidad (0.0 a 1.0)
+top_k: 40  # Número de tokens a considerar en cada paso
+top_k_results: 5  # Número de resultados a recuperar del vector store
+max_tokens: 1024  # Longitud máxima de la respuesta en tokens
+
+# Not used
+## Pinecone
+vector_store_index_name: justicio
+## Supabase
+table_name: 'documents'
+query_name: 'match_documents'
