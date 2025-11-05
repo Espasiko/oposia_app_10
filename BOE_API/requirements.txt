@@ -1,6 +1,6 @@
 Beaker==1.6.4
 BeautifulSoup==3.2.1
-Django==1.5.1
+Django==4.2.26
 Mako==0.8.1
 Markdown==2.3.1
 MarkupSafe==0.18
